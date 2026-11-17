@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model HelpDeskPro.Pages.Tickets.DetailsModel
+<h1>Ticket Details</h1>
+
+@if (Model.Ticket is not null)
+{
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title">@Model.Ticket.Title</h2>
+            
+            <p><strong>Description :</strong></p>
+            <p>@Model.Ticket.Description</p>
+            
+            <p><strong>Category:</strong> @Model.Ticket.Category</p>
+            <p><strong>Priority:</strong> @Model.Ticket.Priority</p>
+            <p><strong>Status:</strong> @Model.Ticket.Status</p>
+            <p><strong>Assigned Technician:</strong> @(Model.Ticket.AssignedTechnician ?? "Not assigned")</p>
+            <p><strong>Created:</strong> @Model.Ticket.CreatedAt.ToLocalTime().ToString("g")</p>
+        </div>
+    </div>
+}
+
+<a asp-page="Index" class="btn btn-secondary mt-3">Back To Tickets</a>

@@ -1,0 +1,36 @@
+@page
+@model HelpDeskPro.Pages.Tickets.CreateModel
+
+<h1>Create Support Ticket</h1>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Ticket.Title" class="form-label">Title</label>
+        <input asp-for="Ticket.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ticket.Description" class="form-label">Description</label>
+        <textarea asp-for="Ticket.Description" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ticket.Category" class="form-label">Category</label>
+        <select asp-for="Ticket.Category" class="form-select">
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Network">Network</option>
+            <option value="Account">Account Access</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ticket.Priority" class="form-label">Priority</label>
+        <select asp-for="Ticket.Priority" class="form-select">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create A Ticket</button>
+</form>

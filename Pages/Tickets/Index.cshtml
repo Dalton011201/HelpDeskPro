@@ -1,0 +1,45 @@
+@page
+@model HelpDeskPro.Pages.Tickets.IndexModel
+
+<h1>Help Desk Tickets</h1>
+
+<p>View and manage support tickets.</p>
+
+<a asp-page="Create" class="btn btn-primary mb-3">Create New Ticket</a>
+
+@if (Model.Tickets.Count == 0)
+{
+    <p>No tickets have been created yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.Tickets)
+            {
+                <tr>
+                    <td>@ticket.Title</td>
+                    <td>@ticket.Category</td>
+                    <td>@ticket.Priority</td>
+                    <td>@ticket.Status</td>
+                    <td>@ticket.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td>
+                        <a asp-page="Details" asp-route-id="@ticket.Id" class="btn btn-sm btn-info">Details</a>
+
+                        <a asp-page="Edit" asp-route-id="@ticket.Id" class="btn btn-sm btn-warning">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
