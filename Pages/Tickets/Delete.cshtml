@@ -2,9 +2,31 @@
 @model HelpDeskPro.Pages.Tickets.DeleteModel
 
 <h1>Delete Ticket</h1>
+<p>Are you sure you want to delete this ticket?</p>
 
 <div class="card">
     <div class="card-body">
+        <h2>@Model.Ticket.Title</h2>
+        <p>@Model.Ticket.Description</p>
+        <ul>
+            <li>Category: @Model.Ticket.Category</li>
+            <li>Priority: @Model.Ticket.Priority</li>
+            <li>Status: @Model.Ticket.Status</li>
+             @if (Model.Ticket.AssignedTechnician != null)
+            {
+                <li>Assigned Tech: @Model.Ticket.AssignedTechnician</li>
+            }
+            else
+            {
+                <li>Assigned Tech: Unassigned</li>
+            }
+            <li>Ticket Created At: @Model.Ticket.CreatedAt.ToLocalTime().ToString("g")</li>
+        </ul>
+        <form method="post">
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a class="btn btn-secondary" asp-page="Details" asp-route-id="@Model.Ticket.Id">Cancel</a>
+        </form>
+        
 
     </div>
 </div>
