@@ -46,3 +46,6 @@ HelpDeskPro is an active portfolio project under development. Core ticket manage
    `dotnet run`
 
 6. Open the local URL shown in the terminal to access HelpDeskPro.
+7. Navigate to `/Tickets` in your browser to access the ticket management section.
+
+**Note:** The home page is currently a placeholder. The ticket management interface is accessible at `/Tickets`.
