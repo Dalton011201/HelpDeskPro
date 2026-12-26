@@ -20,6 +20,24 @@ HelpDeskPro is a ticket management application designed to streamline customer s
 - ASP.NET Core Identity integration
 - Role-based access infrastructure
 
+## Screenshots
+
+### Ticket List
+![HelpDeskPro Ticket List](screenshots/ticket-list.png.png)
+
+### Create Ticket
+![Create Support Ticket](screenshots/create-ticket.png.png)
+
+### Ticket Details
+![Ticket Details](screenshots/ticket-details.png.png)
+
+### Edit Ticket
+![Edit Support Ticket](screenshots/edit-ticket.png.png)
+
+### Delete Ticket
+![Delete Ticket](screenshots/delete-ticket.png.png)
+
+
 ## Development Status
 HelpDeskPro is an active portfolio project under development. Core ticket management functionality is implemented, and user authentication infrastructure is being expanded.
 
