@@ -1,9 +1,18 @@
 using HelpDeskPro.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddDbContext<HelpDeskContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
     ?? "Data Source=helpdesk.db"));
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+})
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<HelpDeskContext>();
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<HelpDeskPro.Services.TicketService>();
@@ -21,6 +30,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
