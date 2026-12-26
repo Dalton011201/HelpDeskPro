@@ -1,0 +1,48 @@
+# HelpDeskPro
+HelpDeskPro is a ticket management application designed to streamline customer support. Customers can submit support tickets, while support staff can manage, track, and resolve issues while keeping customers informed of progress.
+
+## Technologies Used
+- C#
+- ASP.NET Core Razor Pages
+- Entity Framework Core
+- SQLite
+- ASP.NET Core Identity
+- .NET 10
+- Git and GitHub
+
+## Features
+- Create, view, edit, and delete support tickets
+- Ticket input validation
+- Ticket categorization and priority levels
+- Ticket status tracking
+- Technician assignment
+- SQLite database integration
+- ASP.NET Core Identity integration
+- Role-based access infrastructure
+
+## Development Status
+HelpDeskPro is an active portfolio project under development. Core ticket management functionality is implemented, and user authentication infrastructure is being expanded.
+
+### Planned Improvements
+- Role-based authorization and permissions
+- Customer registration and account management
+- Employee account creation by administrators
+- User-specific ticket history
+- Technician and administrator dashboards
+- UI improvements and responsive design
+- Additional testing and documentation
+
+## Running the Project Locally
+
+1. Clone the repository.
+2. Open the project folder in Visual Studio Code.
+3. Ensure the .NET 10 SDK is installed.
+4. Run the following command to restore dependencies:
+
+   `dotnet restore`
+
+5. Start the application:
+
+   `dotnet run`
+
+6. Open the local URL shown in the terminal to access HelpDeskPro.
